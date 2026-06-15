@@ -1,36 +1,347 @@
-<div style="
-  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
-  color: white;
-  padding: 50px;
-  font-family: Arial;
-  border-radius: 18px;
-  max-width: 700px;
-  margin: auto;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ich lerne Deutsch – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <h2 style="text-align:center; color:#00ffcc; letter-spacing:2px;">
-    About Me
-  </h2>
+    :root {
+      --ink:     #1a1a2e;
+      --paper:   #f5f0e8;
+      --gold:    #c9a84c;
+      --muted:   #7a7060;
+      --accent:  #2d6a4f;
+      --white:   #ffffff;
+    }
 
-  <p style="text-align:center; animation: fade1 2s ease-in-out;">
-    I'm <b style="color:#00ffcc;">Sahed</b>, a passionate <b>Volunteer</b>, 
-    <b>Home Tutor</b>, and <b>Content Writer</b>.
-  </p>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+    }
 
-  <p style="text-align:center; color:#cccccc; animation: fade2 3s ease-in-out;">
-    I'm also a <b>German Language Learner</b> with strong interest in 
-    <b>Technology</b>, <b>Teaching</b>, and <b>Continuous Learning</b>.
-  </p>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      background: var(--ink);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
 
-  <p style="text-align:center; color:#999; animation: fade3 4s ease-in-out;">
-    Discipline • Hard Work • Growth • Consistency
-  </p>
+    .hero::before {
+      content: 'Deutsch';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 18vw, 16rem);
+      font-weight: 700;
+      color: rgba(201,168,76,0.07);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      white-space: nowrap;
+    }
 
-</div>
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      width: 100%;
+    }
 
-<style>
-@keyframes fade1 { from {opacity:0;} to {opacity:1;} }
-@keyframes fade2 { from {opacity:0;} to {opacity:1;} }
-@keyframes fade3 { from {opacity:0;} to {opacity:1;} }
-</style>
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.75);
+      max-width: 520px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hero-cta:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 2.5rem;
+      color: var(--ink);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    .skill-card h3 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .skill-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── WORKS ── */
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(26,26,46,0.1);
+    }
+
+    .work-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-style: italic;
+      padding-top: 0.15rem;
+    }
+
+    .work-title {
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .work-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .work-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.15rem 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(26,26,46,0.12);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+    }
+
+    .contact-section h2 { color: var(--paper); }
+
+    .contact-section p {
+      color: rgba(245,240,232,0.7);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .contact-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 1.1rem;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 0.1rem;
+      transition: opacity 0.2s;
+    }
+    .contact-link:hover { opacity: 0.75; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Deutschsprachige Autorin &amp; Schriftstellerin</p>
+      <h1>Ich lerne<br /><em>Deutsch.</em></h1>
+      <p class="hero-bio">
+        Eine leidenschaftliche Schriftstellerin auf dem Weg zur deutschen Sprache —
+        Wörter sind meine Brücke zwischen Kulturen, Gedanken und Träumen.
+        Ich schreibe, um zu lernen. Ich lerne, um zu schreiben.
+      </p>
+      <a href="#contact" class="hero-cta">Kontakt aufnehmen</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section>
+    <p class="section-label">Über mich</p>
+    <h2>Sprache als Leidenschaft</h2>
+    <p style="color: var(--muted); font-size: 1rem; max-width: 600px;">
+      Ich bin eine aufstrebende Schriftstellerin, die die deutsche Sprache mit Herz und Hingabe erlernt.
+      Meine Texte verbinden persönliche Erfahrungen mit der Schönheit der deutschen Grammatik und Literatur.
+      Jedes Wort, das ich schreibe, ist ein Schritt auf meiner sprachlichen Reise —
+      mal holprig, mal fließend, immer ehrlich.
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SKILLS -->
+  <section>
+    <p class="section-label">Fähigkeiten</p>
+    <h2>Was ich anbiete</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Deutsches Schreiben</h3>
+        <p>Texte auf Deutsch verfassen — von einfachen Briefen bis zu kreativen Geschichten.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Übersetzung</h3>
+        <p>Übersetzungen zwischen Bengali, Englisch und Deutsch.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Kreatives Schreiben</h3>
+        <p>Gedichte, Kurzgeschichten und persönliche Essays auf Deutsch.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Sprachlerninhalt</h3>
+        <p>Lernmaterialien und Übungen für Deutschlernende erstellen.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WORKS -->
+  <section>
+    <p class="section-label">Arbeiten</p>
+    <h2>Ausgewählte Projekte</h2>
+    <div class="works-list">
+      <div class="work-item">
+        <span class="work-num">I</span>
+        <div>
+          <p class="work-title">Mein erstes Tagebuch auf Deutsch</p>
+          <p class="work-desc">Eine Sammlung von persönlichen Tagebucheinträgen, die meinen Fortschritt beim Deutschlernen dokumentieren.</p>
+          <span class="work-tag">Tagebuch</span>
+        </div>
+      </div>
+      <div class="work-item">
+        <span class="work-num">II</span>
+        <div>
+          <p class="work-title">Gedichte zwischen zwei Welten</p>
+          <p class="work-desc">Lyrische Texte, die die Erfahrung des Sprachenlernens und des Lebens zwischen Kulturen einfangen.</p>
+          <span class="work-tag">Lyrik</span>
+        </div>
+      </div>
+      <div class="work-item">
+        <span class="work-num">III</span>
+        <div>
+          <p class="work-title">Briefe an die deutsche Sprache</p>
+          <p class="work-desc">Eine kreative Briefserie, in der ich die Schönheit und die Herausforderungen der deutschen Sprache beschreibe.</p>
+          <span class="work-tag">Essay</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" style="max-width: 100%; padding: 5rem 2rem;" id="contact">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <p class="section-label" style="color: var(--gold);">Kontakt</p>
+      <h2>Schreib mir</h2>
+      <p>Hast du ein Projekt, eine Idee oder einfach Lust auf einen Austausch?<br/>Ich freue mich über jede Nachricht.</p>
+      <a href="mailto:neeshadahmed24@gmail.com" class="contact-link">neeshadahmed24@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Ich lerne Deutsch. Alle Rechte vorbehalten.
+  </footer>
+
+</body>
+</html>
